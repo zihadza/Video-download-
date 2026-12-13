@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:orientation="vertical">
+
+    <!-- Top Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/bg_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btnSidebar"
+            android:layout_width="36dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="Folders" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Zihad Editor"
+            android:textColor="@color/accent_blue"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnUndo"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_undo"
+            android:contentDescription="Undo" />
+
+        <ImageButton
+            android:id="@+id/btnRedo"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_redo"
+            android:contentDescription="Redo" />
+
+        <ImageButton
+            android:id="@+id/btnPreview"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_play"
+            android:contentDescription="Preview" />
+
+        <TextView
+            android:id="@+id/btnModeToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="CODE"
+            android:textColor="#79C0FF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnFind"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_search"
+            android:contentDescription="Find" />
+
+        <ImageButton
+            android:id="@+id/btnSave"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_pill_btn"
+            android:src="@drawable/ic_save"
+            android:contentDescription="Save" />
+    </LinearLayout>
+
+    <!-- Multi-Tab Bar (Real File Icons + Real Cross Icon) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:background="#0F141B"
+        android:scrollbars="none">
+        <LinearLayout
+            android:id="@+id/llTabs"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp" />
+    </HorizontalScrollView>
+
+    <!-- Quick Bar with Real Icons: Copy All, Cut All, Paste, Wrap, Lock -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:background="#121720"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <LinearLayout
+            android:id="@+id/btnCopyAll"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_copy" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Copy" android:textColor="#79C0FF" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCutAll"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_cut" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Cut" android:textColor="#FF7B72" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnPasteQuick"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_paste" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Paste" android:textColor="#3FB950" android:textSize="10.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnWrapToggle"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_wrap" />
+            <TextView android:id="@+id/tvWrapLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="Wrap" android:textColor="#D2A8FF" android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnLockToggle"
+            android:layout_width="64dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/ivLockIcon" android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_unlock" />
+            <TextView android:id="@+id/tvLockLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="Edit" android:textColor="#E3B341" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Status Bar -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0D1117"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="12dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="3dp"
+        android:text="Ready • O(1) C++ Engine (1KB - 200MB+)"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp" />
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+    <!-- Main Workspace -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEditor"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingTop="4dp"
+                android:paddingBottom="20dp"
+                android:scrollbars="vertical" />
+
+            <ScrollView
+                android:id="@+id/svCodeEditor"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvCodeGutter"
+                        android:layout_width="54dp"
+                        android:layout_height="wrap_content"
+                        android:background="#10151C"
+                        android:fontFamily="monospace"
+                        android:gravity="end"
+                        android:lineSpacingExtra="2dp"
+                        android:paddingStart="4dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="40dp"
+                        android:text="1"
+                        android:textColor="@color/text_gutter"
+                        android:textSize="13.5sp" />
+
+                    <View android:layout_width="1dp" android:layout_height="match_parent" android:background="@color/border_subtle" />
+
+                    <HorizontalScrollView
+                        android:id="@+id/hsvCodeHoriz"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:fillViewport="true">
+
+                        <EditText
+                            android:id="@+id/etCodeEditor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:fontFamily="monospace"
+                            android:gravity="top|start"
+                            android:hint="Start typing HTML, CSS, JS, PHP, Python, Java, .htaccess..."
+                            android:inputType="textMultiLine|textNoSuggestions"
+                            android:lineSpacingExtra="2dp"
+                            android:paddingStart="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingEnd="24dp"
+                            android:paddingBottom="40dp"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="#484F58"
+                            android:textSize="13.5sp" />
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </ScrollView>
+
+            <WebView
+                android:id="@+id/wvSplitPreview"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/hsvSymbolBar"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:background="#161B22"
+                android:scrollbars="none"
+                android:visibility="gone">
+                <LinearLayout
+                    android:id="@+id/llSymbolBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Click-Outside Backdrop Scrim (যেকোনো বাইরে ক্লিক করলেই File Panel Hide হবে!) -->
+        <View
+            android:id="@+id/vSidebarScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:visibility="gone" />
+
+        <!-- File Explorer Panel -->
+        <LinearLayout
+            android:id="@+id/llSidebar"
+            android:layout_width="310dp"
+            android:layout_height="match_parent"
+            android:background="#161B22"
+            android:elevation="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Row 1: Universal Search Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#0D1117"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_search" />
+
+                <EditText
+                    android:id="@+id/etUniversalSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search all files &amp; folders..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="6dp"
+                    android:singleLine="true"
+                    android:textColor="#E6EDF3"
+                    android:textColorHint="#6E7681"
+                    android:textSize="12sp" />
+
+                <ImageButton
+                    android:id="@+id/btnUniversalSearchGo"
+                    android:layout_width="30dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:src="@drawable/ic_search"
+                    android:contentDescription="Search" />
+
+                <ImageButton
+                    android:id="@+id/btnCloseSidebar"
+                    android:layout_width="30dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:src="@drawable/ic_close"
+                    android:contentDescription="Close" />
+            </LinearLayout>
+
+            <!-- Row 2: Clickable Breadcrumb Path Bar -->
+            <HorizontalScrollView
+                android:id="@+id/hsvBreadcrumbs"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:background="#0F141B"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/llBreadcrumbs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Row 3: +File, +Dir, Sort, .Show, Paste File, ZIP -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#0F141B"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/btnNewFileTree"
+                    android:layout_width="0dp"
+                    android:layout_height="26dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:gravity="center"
+                    android:text="+File"
+                    android:textColor="#3FB950"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:id="@+id/btnNewDirTree"
+                    android:layout_width="0dp"
+                    android:layout_height="26dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:gravity="center"
+                    android:text="+Dir"
+                    android:textColor="#58A6FF"
+                    android:textSize="10.5sp" />
+
+                <ImageButton
+                    android:id="@+id/btnSortTree"
+                    android:layout_width="32dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:src="@drawable/ic_sort"
+                    android:contentDescription="Sort" />
+
+                <TextView
+                    android:id="@+id/btnToggleHiddenTree"
+                    android:layout_width="42dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:gravity="center"
+                    android:text=".Show"
+                    android:textColor="#D2A8FF"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnPasteFileTree"
+                    android:layout_width="44dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:gravity="center"
+                    android:text="Paste"
+                    android:textColor="#3FB950"
+                    android:textSize="10sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnZipTree"
+                    android:layout_width="36dp"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:gravity="center"
+                    android:text="ZIP"
+                    android:textColor="#F0883E"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/lvProjectTree"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="#21262D"
+                android:dividerHeight="1dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border_subtle" />
+
+    <!-- Bottom Quick Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@color/bg_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <LinearLayout
+            android:id="@+id/btnOpen"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_folder" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Open" android:textColor="@color/text_primary" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnRecents"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_history" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Recent" android:textColor="@color/text_primary" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnBookmarks"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_bookmark" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Marks" android:textColor="@color/text_primary" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnGoLine"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_line" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Line" android:textColor="@color/text_primary" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnProTools"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_pill_btn"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_tools" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Tools" android:textColor="@color/text_primary" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
